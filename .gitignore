@@ -1,0 +1,3 @@
+.preview/
+.playwright-mcp/
+__pycache__/

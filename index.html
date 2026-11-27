@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="생각하고, 설계하고, 직접 구현하는 UI/UX 디자이너·웹퍼블리셔 박선환의 프로필입니다.">
+  <meta name="theme-color" content="#007f92">
+  <title>박선환 | Keep going.</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="image/backimg1.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/vendor/jquery-3.7.1.min.js"></script>
+  <script defer src="js/vendor/gsap-3.13.0.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger-3.13.0.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#profile">프로필 본문으로 건너뛰기</a>
+  <main>
+    <!-- Figma: 프로필_all > 첫 번째 프로필 프레임 (1920 × 950) -->
+    <section class="hero container" aria-label="청록빛 물결과 빛나는 물방울">
+      <div class="hero__parallax">
+        <img class="hero__image" src="image/backimg1.png" width="1686" height="949" alt="빛나는 물방울을 향해 이어지는 청록빛 물결" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- Figma: 두 번째 프로필 프레임. 원본의 3열 구성을 CSS Grid로 구현. -->
+    <section id="profile" class="profile container" aria-labelledby="profile-title" tabindex="-1">
+      <div class="profile__grid">
+        <div class="introduction" data-reveal-group>
+          <h1 id="profile-title" data-reveal>Keep going.</h1>
+          <p class="introduction__lead" data-reveal>맡은 일에 끝까지 책임을 다하는 박선환입니다.</p>
+          <p class="introduction__description" data-reveal>UI/UX 디자인과 웹퍼블리싱을 배우고 있습니다.<br class="desktop-break">
+            생각하고, 설계하고, 직접 구현하는 과정을<br class="desktop-break">
+            포트폴리오에 차근차근 기록하려고 합니다.</p>
+        </div>
+
+        <div class="history" data-reveal-group>
+          <section class="history__education" data-reveal aria-labelledby="education-title">
+            <h2 id="education-title">EDUCATION</h2>
+            <p>OOO 고등학교 졸업<br>
+              AI 기반 UIUX 웹디자인 &amp; 웹퍼블리셔 양성과정<br>
+              학습 항목: Figma, HTML5, CSS</p>
+          </section>
+          <section class="history__experience" data-reveal aria-labelledby="experience-title">
+            <h2 id="experience-title">EXPERIENCE</h2>
+            <p>OOO<br>경력 및 활동 정보 추가 예정</p>
+          </section>
+        </div>
+
+        <figure class="portrait" data-reveal-group>
+          <div class="portrait__crop" data-reveal>
+            <img src="image/psh.jpg" width="320" height="428" alt="박선환 프로필 사진" decoding="async">
+          </div>
+        </figure>
+
+        <section class="skills skills--design" data-reveal-group aria-labelledby="design-title">
+          <h2 id="design-title" data-reveal>DESIGN</h2>
+          <ul class="skills__list">
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">F</span><span class="skill__name">Figma</span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ps</span><span class="skill__name">Photoshop</span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ai</span><span class="skill__name">Illustrator</span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Id</span><span class="skill__name">InDesign</span></li>
+          </ul>
+        </section>
+
+        <section class="skills skills--publishing" data-reveal-group aria-labelledby="publishing-title">
+          <h2 id="publishing-title" data-reveal>WEB PUBLISHING</h2>
+          <ul class="skills__list">
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">H5</span><span class="skill__name">HTML5</span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">C3</span><span class="skill__name">CSS3</span></li>
+            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">JS</span><span class="skill__name">JavaScript</span></li>
+          </ul>
+        </section>
+
+        <section class="contact" data-reveal-group aria-labelledby="contact-title">
+          <h2 id="contact-title" data-reveal>박선환</h2>
+          <dl data-reveal>
+            <div><dt>EMAIL</dt><dd>OOO@OOO.com</dd></div>
+            <div><dt>PHONE</dt><dd></dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
