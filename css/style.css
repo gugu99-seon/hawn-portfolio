@@ -12,10 +12,20 @@ img { display: block; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
-a[data-text-reveal]:focus-visible { clip-path: none !important; }
+a[data-text-reveal]:focus-visible .reveal-letter { clip-path: none !important; }
+
+.reveal-word, .reveal-letter, #project-current { display: inline-block; }
+.reveal-readable {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  [data-text-reveal] { clip-path: none !important; }
+  .reveal-letter, #project-current { clip-path: none !important; }
 }
 
 .page {
@@ -83,14 +93,14 @@ a[data-text-reveal]:focus-visible { clip-path: none !important; }
 .project-caption p { color: #525252; font-size: max(10px, calc(12 * var(--u))); }
 .project-caption h3 { font-size: max(17px, calc(24 * var(--u))); }
 .project-hint { position: relative; margin-top: calc(12 * var(--u)); color: var(--sage); font-size: max(12px, calc(14 * var(--u))); }
-.project-hint span:last-child { margin-left: 12px; }
+.project-hint > span:last-child { margin-left: 12px; }
 
 .footer { height: calc(369 * var(--u)); padding: calc(43 * var(--u)) var(--gutter) 0; }
 .footer-art { position: absolute; left: calc(-85 * var(--u)); top: calc(-428 * var(--u)); width: calc(1619 * var(--u)); height: calc(911 * var(--u)); object-fit: cover; }
 .footer p, .footer small { position: relative; }
 .footer-message { margin-top: calc(62 * var(--u)); font: 400 calc(23 * var(--u)) 'Noto Sans KR', sans-serif; }
 .footer-contact { margin-top: calc(21 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 500; }
-.footer-contact span { margin-left: 1em; }
+.footer-contact > span:last-child { margin-left: 1em; }
 .footer small { display: block; margin-top: calc(24 * var(--u)); font-size: max(10px, calc(12 * var(--u))); }
 
 @media (width < 960px) {
