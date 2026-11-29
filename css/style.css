@@ -88,10 +88,10 @@ a:hover { text-decoration: underline; }
 .footer-contact span { margin-left: 1em; }
 .footer small { display: block; margin-top: calc(24 * var(--u)); font-size: max(10px, calc(12 * var(--u))); }
 
-@media (max-width: 760px) {
+@media (width < 960px) {
   .page { --gutter: clamp(18px, 5cqw, 38px); }
   .header nav { font-size: 12px; }
-  .hero { min-height: 520px; }
+  .hero { height: clamp(520px, 60cqw, 580px); }
   .hero-art { width: 100%; }
   .hero-art img { object-position: 53% center; }
   .hero-copy { top: 10%; text-shadow: 0 0 14px var(--paper); }
@@ -109,7 +109,7 @@ a:hover { text-decoration: underline; }
   .portrait img { width: 100%; height: auto; left: auto; }
   .profile-data { padding: 0; gap: 20px; }
   .profile-data > div { grid-template-columns: minmax(90px, 27%) 1fr; }
-  .profile-data dt, .profile-data dd { font-size: 14px; line-height: 1.55; }
+  .profile-data dt, .profile-data dd { font-size: clamp(14px, 2cqw, 18px); line-height: 1.55; }
   .projects { padding-block: 50px 70px; }
   .project-viewport { padding-block: 18px; }
   .project-track { gap: 14px; padding-right: var(--gutter); }
@@ -119,4 +119,8 @@ a:hover { text-decoration: underline; }
   .footer-art { height: 100%; width: 100%; inset: 0; object-position: 60% bottom; }
   .footer-message { margin-top: 34px; font-size: 14px; }
   .footer-contact { font-size: 12px; }
+}
+
+@media (600px <= width < 960px) {
+  .about-details { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
 }

@@ -54,9 +54,20 @@
           scrollTrigger: { trigger: this, start: 'top 85%', once: true }
         });
       });
+
+      gsap.from('.footer h2, .footer-message, .footer-contact, .footer small', {
+        y: index => 36 - index * 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.footer',
+          start: 'top bottom',
+          end: 'bottom bottom',
+          scrub: true
+        }
+      });
     });
 
-    media.add('(min-width: 761px) and (prefers-reduced-motion: no-preference)', function () {
+    media.add('(min-width: 960px) and (prefers-reduced-motion: no-preference)', function () {
       viewport.scrollLeft = 0;
       projects.classList.add('is-pinned');
 
