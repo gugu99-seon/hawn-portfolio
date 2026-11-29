@@ -12,6 +12,11 @@ img { display: block; }
 a { color: inherit; text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
+a[data-text-reveal]:focus-visible { clip-path: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-text-reveal] { clip-path: none !important; }
+}
 
 .page {
   max-width: 1440px;
