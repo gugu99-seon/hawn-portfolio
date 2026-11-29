@@ -3,7 +3,8 @@
 
   if (!window.jQuery || !window.gsap || !window.ScrollTrigger) return;
 
-  jQuery(function ($) {
+  jQuery(async function ($) {
+    await window.portfolioReady;
     gsap.registerPlugin(ScrollTrigger);
 
     const media = gsap.matchMedia();
@@ -222,7 +223,7 @@
       };
     });
 
-    $(window).on('load', () => ScrollTrigger.refresh());
+    ScrollTrigger.refresh();
     if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
   });
 }());

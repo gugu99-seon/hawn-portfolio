@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="752" height="752" viewBox="0 0 752 752" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="AMBIENCE / Soft Sage Halo" opacity="0.43" filter="url(#filter0_f_0_6)">
+<circle cx="376" cy="376" r="322" fill="#FFF9EE"/>
+</g>
+<defs>
+<filter id="filter0_f_0_6" x="0" y="0" width="752" height="752" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="27" result="effect1_foregroundBlur_0_6"/>
+</filter>
+</defs>
+</svg>

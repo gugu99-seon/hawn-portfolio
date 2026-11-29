@@ -14,6 +14,54 @@
   <script defer src="js/main.js"></script>
 </head>
 <body id="top">
+  <div class="loading-screen" role="status" aria-label="페이지 로딩 중" hidden>
+    <div class="loading-art" aria-hidden="true">
+      <img class="loading-halo" src="image/loading-halo.svg" width="752" height="752" alt="">
+      <img class="loading-ring" src="image/loading-ring.svg" width="542" height="542" alt="">
+      <div class="loading-orbit">
+        <img class="loading-dot" src="image/loading-dot.svg" width="22" height="22" alt="">
+      </div>
+    </div>
+    <p class="loading-label" aria-hidden="true"><strong><span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span></strong><span>.</span><span>.</span><span>.</span></p>
+  </div>
+  <script>
+    (() => {
+      const screen = document.querySelector('.loading-screen');
+      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+      const letters = screen.querySelectorAll('.loading-label span');
+      screen.hidden = false;
+
+      if (motion.matches && screen.animate) {
+        letters.forEach((letter, index) => {
+          const frames = [];
+          [0, 1500, 3000, 4500].forEach((start, wave) => {
+            const delay = start + index * (wave === 0 ? 133.66333 : 120.296997);
+            const duration = wave === 0 ? 297.03 : 267.327;
+            frames.push(
+              { offset: delay / 6000, transform: 'translateY(0)', easing: 'ease-in-out' },
+              { offset: (delay + duration / 2) / 6000, transform: 'translateY(22px)', easing: 'ease-in-out' },
+              { offset: (delay + duration) / 6000, transform: 'translateY(0)' }
+            );
+          });
+          frames.push({ offset: 1, transform: 'translateY(0)' });
+          letter.animate(frames, { duration: 6000, iterations: Infinity });
+        });
+      }
+
+      window.portfolioReady = new Promise(resolve => {
+        window.addEventListener('load', async () => {
+          await new Promise(resolveDelay => window.setTimeout(resolveDelay, 3000));
+          if (motion.matches && screen.animate) {
+            await screen.animate([{ opacity: 1 }, { opacity: 0 }], {
+              duration: 240, easing: 'ease-out', fill: 'forwards'
+            }).finished;
+          }
+          screen.hidden = true;
+          resolve();
+        }, { once: true });
+      });
+    })();
+  </script>
   <div class="page">
     <header class="header">
       <a class="wordmark" href="#top">HAWN</a>
