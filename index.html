@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f6f0">
   <title>박선환 | Portfolio</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/vendor/jquery-3.7.1.min.js"></script>
   <script defer src="js/vendor/gsap-3.13.0.min.js"></script>
@@ -34,18 +34,18 @@
           <h1 id="portfolio-title" data-text-reveal>PORTFOLIO</h1>
           <p class="hero-description" data-text-reveal>일상에 새로운 리듬을 더하는<br>UI/UX · WEB · CONTENT DESIGNER</p>
         </div>
-        <a class="explore" href="#about" data-text-reveal>EXPLORE ↓</a>
+        <a class="explore" href="#about">EXPLORE ↓</a>
       </section>
 
-      <section class="about" id="about" aria-labelledby="about-title">
+      <section class="about" id="about" aria-labelledby="about-title" data-reveal-group>
         <img class="about-ribbon" src="image/figma-img11.png" alt="">
         <img class="about-arcs" src="image/figma-imgDecorExpandingArcsAbout.svg" alt="">
-        <div class="about-intro" data-reveal-group>
+        <div class="about-intro">
           <h2 id="about-title" data-text-reveal>Keep going.</h2>
           <p class="intro-lead" data-text-reveal>맡은 일에 끝까지 책임을 다하는</p>
           <p class="intro-name" data-text-reveal>디자이너 <strong>박선환</strong>입니다.</p>
         </div>
-        <div class="about-details" data-reveal-group>
+        <div class="about-details">
           <figure class="portrait">
             <img src="image/figma-img.png" alt="박선환 프로필 사진">
           </figure>
@@ -80,14 +80,14 @@
             </li>
           </ul>
         </div>
-        <p class="project-hint" data-text-reveal>← <span id="project-current">01</span> / 03 → <span>SCROLL TO EXPLORE</span></p>
+        <p class="project-hint">← <span id="project-current">01</span> / 03 → <span>SCROLL TO EXPLORE</span></p>
       </section>
     </main>
 
     <footer class="footer" id="contact" data-reveal-group>
       <img class="footer-art" src="image/figma-imgFooterBackimg11.png" alt="">
       <h2 data-text-reveal>STAY CURIOUS.</h2>
-      <p class="footer-message" data-text-reveal>익숙한 길을 벗어나, 나만의 길을 그려가다.</p>
+      <p class="footer-message" data-text-reveal>익숙한 길을 벗어나, <span class="footer-emphasis">나만의 길</span>을 그려가다.</p>
       <p class="footer-contact" data-text-reveal>PARK SEON HAWN · PORTFOLIO <span>CONTACT · OOO / OOO</span></p>
       <small data-text-reveal>© 2026 PARK SEON HAWN. ALL RIGHTS RESERVED.</small>
     </footer>

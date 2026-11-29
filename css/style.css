@@ -14,7 +14,7 @@ a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--sage); outline-offset: 4px; }
 a[data-text-reveal]:focus-visible .reveal-letter { clip-path: none !important; }
 
-.reveal-word, .reveal-letter, #project-current { display: inline-block; }
+.reveal-word, .reveal-letter { display: inline-block; }
 .reveal-readable {
   position: absolute;
   width: 1px;
@@ -25,7 +25,7 @@ a[data-text-reveal]:focus-visible .reveal-letter { clip-path: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-letter, #project-current { clip-path: none !important; }
+  .reveal-letter { clip-path: none !important; }
 }
 
 .page {
@@ -99,6 +99,7 @@ a[data-text-reveal]:focus-visible .reveal-letter { clip-path: none !important; }
 .footer-art { position: absolute; left: calc(-85 * var(--u)); top: calc(-428 * var(--u)); width: calc(1619 * var(--u)); height: calc(911 * var(--u)); object-fit: cover; }
 .footer p, .footer small { position: relative; }
 .footer-message { margin-top: calc(62 * var(--u)); font: 400 calc(23 * var(--u)) 'Noto Sans KR', sans-serif; }
+.footer-emphasis { font-weight: 600; }
 .footer-contact { margin-top: calc(21 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 500; }
 .footer-contact > span:last-child { margin-left: 1em; }
 .footer small { display: block; margin-top: calc(24 * var(--u)); font-size: max(10px, calc(12 * var(--u))); }

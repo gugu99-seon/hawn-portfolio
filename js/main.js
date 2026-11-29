@@ -47,6 +47,7 @@
       const splitTextNodes = [];
       const revealInterval = .24;
       const letterDuration = 1.2;
+      const aboutTitleDuration = .4;
 
       function splitText(element) {
         const letters = [];
@@ -56,11 +57,6 @@
 
         textNodes.forEach(function (node) {
           if (!node.data.trim()) return;
-          if (node.parentElement === $current[0]) {
-            letters.push(node.parentElement);
-            return;
-          }
-
           const wrapper = document.createElement('span');
           const readable = document.createElement('span');
           const visual = document.createElement('span');
@@ -103,23 +99,50 @@
         }));
         const title = groups.find(({ element }) => element.id === 'portfolio-title');
         const titleEnd = title && title.start + letterDuration + (title.letters.length - 1) * revealInterval;
+        const aboutTitle = groups.find(({ element }) => element.id === 'about-title');
+        const aboutIntroDuration = .6;
 
         groups.forEach(function ({ element, letters, start }) {
+          let duration = letterDuration;
           let stagger = revealInterval;
 
           if (title && element.matches('.hero-name, .hero-description') && letters.length > 1) {
             stagger = (titleEnd - start - letterDuration) / (letters.length - 1);
           }
 
+          const isAboutTitle = element === aboutTitle?.element;
+          const isAboutIntro = aboutTitle && element.matches('.intro-lead, .intro-name');
+          const isProjectsOrFooterTitle = element.matches('#projects-title, .footer h2');
+          const isFooterCopy = element.matches('.footer-message, .footer-contact, .footer small');
+          const sectionTitleDuration = .6;
+          let groupDuration;
+
+          if (isAboutTitle) groupDuration = aboutTitleDuration;
+          if (isAboutIntro) {
+            groupDuration = aboutIntroDuration;
+            start = aboutTitle.start + aboutTitleDuration;
+          }
+          if (isProjectsOrFooterTitle) groupDuration = sectionTitleDuration;
+          if (isFooterCopy) {
+            groupDuration = .7;
+            start = sectionTitleDuration;
+          }
+
+          if (groupDuration !== undefined) {
+            const normalDuration = letterDuration + (letters.length - 1) * revealInterval;
+            const timeScale = groupDuration / normalDuration;
+            duration *= timeScale;
+            stagger *= timeScale;
+          }
+
           timeline.fromTo(letters, {
             clipPath: 'inset(-4px 100% -4px -4px)'
           }, {
             clipPath: 'inset(-4px -5% -4px -4px)',
-            duration: letterDuration,
+            duration,
             stagger,
             ease: 'power3.out'
           }, start);
-
         });
       }
 
@@ -127,22 +150,28 @@
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: this, start: 'top 85%', toggleActions: 'play none none reverse' }
         });
+        const text = $(this).find('[data-text-reveal]').toArray();
+        if (text.length) revealText(timeline, text);
+
         const portrait = this.querySelector('.portrait');
 
         if (portrait) {
           timeline.from(portrait, { y: 28, autoAlpha: 0, duration: .75, ease: 'power3.out' });
+          timeline.from(this.querySelectorAll('.profile-data > div'), {
+            y: 18,
+            autoAlpha: 0,
+            duration: .5,
+            stagger: .15,
+            ease: 'power3.out'
+          });
         }
-
-        const text = $(this).find('[data-text-reveal]').toArray();
-        if (text.length) revealText(timeline, text);
       });
 
-      $('#projects-title, .project-hint').each(function () {
-        const timeline = gsap.timeline({
-          scrollTrigger: { trigger: this, start: 'top 95%', toggleActions: 'play none none reverse' }
-        });
-        revealText(timeline, [this]);
+      const projectsTitle = document.querySelector('#projects-title');
+      const projectsTitleTimeline = gsap.timeline({
+        scrollTrigger: { trigger: projectsTitle, start: 'top 95%', toggleActions: 'play none none reverse' }
       });
+      revealText(projectsTitleTimeline, [projectsTitle]);
 
       return function () {
         splitTextNodes.forEach(({ wrapper, node }) => wrapper.replaceWith(node));
