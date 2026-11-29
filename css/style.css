@@ -55,7 +55,7 @@ a:hover { text-decoration: underline; }
 .intro-name strong { color: #404b44; }
 .about-details { position: absolute; top: calc(279 * var(--u)); display: grid; grid-template-columns: calc(440 * var(--u)) 1fr; column-gap: calc(80 * var(--u)); }
 .portrait { width: calc(440 * var(--u)); height: calc(587 * var(--u)); padding-top: calc(38 * var(--u)); display: grid; justify-items: center; overflow: hidden; }
-.portrait img { width: calc(550 * var(--u)); height: calc(549 * var(--u)); max-width: none; object-fit: cover; object-position: bottom; position: relative; left: calc(-55 * var(--u)); }
+.portrait img { width: calc(550 * var(--u)); height: calc(549 * var(--u)); max-width: none; object-fit: fill; position: relative; left: calc(-55 * var(--u)); }
 .profile-data { display: grid; align-content: start; gap: calc(48 * var(--u)); padding-top: calc(128 * var(--u)); }
 .profile-data > div { display: grid; grid-template-columns: calc(200 * var(--u)) 1fr; align-items: baseline; }
 .profile-data dt { font-size: calc(28 * var(--u)); font-weight: 700; color: var(--sage); }
