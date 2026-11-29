@@ -3,86 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="생각하고, 설계하고, 직접 구현하는 UI/UX 디자이너·웹퍼블리셔 박선환의 프로필입니다.">
-  <meta name="theme-color" content="#007f92">
-  <title>박선환 | Keep going.</title>
+  <meta name="theme-color" content="#f8f6f0">
+  <title>박선환 | Portfolio</title>
   <link rel="icon" href="data:,">
-  <link rel="preload" href="fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="image/backimg1.png" as="image">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script defer src="js/vendor/jquery-3.7.1.min.js"></script>
   <script defer src="js/vendor/gsap-3.13.0.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger-3.13.0.min.js"></script>
   <script defer src="js/main.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#profile">프로필 본문으로 건너뛰기</a>
-  <main>
-    <!-- Figma: 프로필_all > 첫 번째 프로필 프레임 (1920 × 950) -->
-    <section class="hero container" aria-label="청록빛 물결과 빛나는 물방울">
-      <div class="hero__parallax">
-        <img class="hero__image" src="image/backimg1.png" width="1686" height="949" alt="빛나는 물방울을 향해 이어지는 청록빛 물결" fetchpriority="high">
-      </div>
-    </section>
-
-    <!-- Figma: 두 번째 프로필 프레임. 원본의 3열 구성을 CSS Grid로 구현. -->
-    <section id="profile" class="profile container" aria-labelledby="profile-title" tabindex="-1">
-      <div class="profile__grid">
-        <div class="introduction" data-reveal-group>
-          <h1 id="profile-title" data-reveal>Keep going.</h1>
-          <p class="introduction__lead" data-reveal>맡은 일에 끝까지 책임을 다하는 박선환입니다.</p>
-          <p class="introduction__description" data-reveal>UI/UX 디자인과 웹퍼블리싱을 배우고 있습니다.<br class="desktop-break">
-            생각하고, 설계하고, 직접 구현하는 과정을<br class="desktop-break">
-            포트폴리오에 차근차근 기록하려고 합니다.</p>
+<body id="top">
+  <div class="page">
+    <header class="header">
+      <a class="wordmark" href="#top">HAWN</a>
+      <nav aria-label="주 메뉴">
+        <a href="#about">ABOUT</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="portfolio-title">
+        <div class="hero-art">
+          <img src="image/figma-img01CoverLatestBackgroundImage.png" alt="" fetchpriority="high">
         </div>
-
-        <div class="history" data-reveal-group>
-          <section class="history__education" data-reveal aria-labelledby="education-title">
-            <h2 id="education-title">EDUCATION</h2>
-            <p>OOO 고등학교 졸업<br>
-              AI 기반 UIUX 웹디자인 &amp; 웹퍼블리셔 양성과정<br>
-              학습 항목: Figma, HTML5, CSS</p>
-          </section>
-          <section class="history__experience" data-reveal aria-labelledby="experience-title">
-            <h2 id="experience-title">EXPERIENCE</h2>
-            <p>OOO<br>경력 및 활동 정보 추가 예정</p>
-          </section>
+        <div class="hero-copy">
+          <p class="hero-year">2026–2027</p>
+          <p class="hero-name">PARK SEON HAWN</p>
+          <h1 id="portfolio-title">PORTFOLIO</h1>
+          <p class="hero-description">일상에 새로운 리듬을 더하는<br>UI/UX · WEB · CONTENT DESIGNER</p>
         </div>
+        <a class="explore" href="#about">EXPLORE ↓</a>
+      </section>
 
-        <figure class="portrait" data-reveal-group>
-          <div class="portrait__crop" data-reveal>
-            <img src="image/psh.jpg" width="320" height="428" alt="박선환 프로필 사진" decoding="async">
-          </div>
-        </figure>
-
-        <section class="skills skills--design" data-reveal-group aria-labelledby="design-title">
-          <h2 id="design-title" data-reveal>DESIGN</h2>
-          <ul class="skills__list">
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">F</span><span class="skill__name">Figma</span></li>
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ps</span><span class="skill__name">Photoshop</span></li>
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Ai</span><span class="skill__name">Illustrator</span></li>
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">Id</span><span class="skill__name">InDesign</span></li>
-          </ul>
-        </section>
-
-        <section class="skills skills--publishing" data-reveal-group aria-labelledby="publishing-title">
-          <h2 id="publishing-title" data-reveal>WEB PUBLISHING</h2>
-          <ul class="skills__list">
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">H5</span><span class="skill__name">HTML5</span></li>
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">C3</span><span class="skill__name">CSS3</span></li>
-            <li class="skill" data-reveal><span class="skill__icon" aria-hidden="true">JS</span><span class="skill__name">JavaScript</span></li>
-          </ul>
-        </section>
-
-        <section class="contact" data-reveal-group aria-labelledby="contact-title">
-          <h2 id="contact-title" data-reveal>박선환</h2>
-          <dl data-reveal>
-            <div><dt>EMAIL</dt><dd>OOO@OOO.com</dd></div>
-            <div><dt>PHONE</dt><dd></dd></div>
+      <section class="about" id="about" aria-labelledby="about-title">
+        <img class="about-ribbon" src="image/figma-img11.png" alt="">
+        <img class="about-arcs" src="image/figma-imgDecorExpandingArcsAbout.svg" alt="">
+        <div class="about-intro" data-reveal-group>
+          <h2 id="about-title" data-reveal>Keep going.</h2>
+          <p class="intro-lead" data-reveal>맡은 일에 끝까지 책임을 다하는</p>
+          <p class="intro-name" data-reveal>디자이너 <strong>박선환</strong>입니다.</p>
+        </div>
+        <div class="about-details" data-reveal-group>
+          <figure class="portrait" data-reveal>
+            <img src="image/figma-img.png" alt="박선환 프로필 사진">
+          </figure>
+          <dl class="profile-data">
+            <div data-reveal><dt>EDUCATION</dt><dd>고등학교 졸업<br>AI 기반 UIUX 웹디자인·웹퍼블리셔 과정</dd></div>
+            <div data-reveal><dt>CAREER</dt><dd>000 · 2000.0 — 2000.0<br>000 · 2000.0 — 2000.0</dd></div>
+            <div data-reveal><dt>SKILLS</dt><dd>Figma · Photoshop · Illustrator · InDesign<br>HTML · CSS · JavaScript · PowerPoint</dd></div>
+            <div data-reveal><dt>CONTACT</dt><dd>EMAIL&nbsp; OOO / PHONE&nbsp; OOO</dd></div>
           </dl>
-        </section>
-      </div>
-    </section>
-  </main>
+        </div>
+      </section>
+
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <img class="projects-ribbon" src="image/figma-img01LeftGreenRibbon1.png" alt="">
+        <h2 id="projects-title">projects</h2>
+        <div class="project-viewport" tabindex="0" role="region" aria-label="프로젝트 목업">
+          <ul class="project-track">
+            <li class="project-card">
+              <img class="project-cover" src="image/figma-imgComputerMockup11.png" alt="모니터에 표시된 포트폴리오 표지">
+              <p class="project-status">PORTFOLIO / 진행 중</p>
+              <div class="project-caption"><p>PORTFOLIO DESIGN</p><h3>프로필 디자인</h3></div>
+            </li>
+            <li class="project-card">
+              <img class="project-desktop" src="image/figma-imgView11.png" alt="COMMONDEN 데스크톱 브랜딩 목업">
+              <p class="project-status">BRANDING / 진행 중</p>
+              <div class="project-caption"><p>BRANDING</p><h3>COMMONDEN</h3></div>
+            </li>
+            <li class="project-card">
+              <img class="project-mobile" src="image/figma-img41.png" alt="COMMONDEN UIUX 목업">
+              <p class="project-status">UIUX / 진행 중</p>
+              <div class="project-caption"><p>UIUX</p><h3>COMMONDEN</h3></div>
+            </li>
+          </ul>
+        </div>
+        <p class="project-hint">← <span id="project-current">01</span> / 03 → <span>SCROLL TO EXPLORE</span></p>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <img class="footer-art" src="image/figma-imgFooterBackimg11.png" alt="">
+      <h2>STAY CURIOUS.</h2>
+      <p class="footer-message">익숙한 길을 벗어나, 나만의 길을 그려가다.</p>
+      <p class="footer-contact">PARK SEON HAWN · PORTFOLIO <span>CONTACT · OOO / OOO</span></p>
+      <small>© 2026 PARK SEON HAWN. ALL RIGHTS RESERVED.</small>
+    </footer>
+  </div>
 </body>
 </html>
