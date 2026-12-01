@@ -414,17 +414,13 @@ a[data-text-reveal]:focus-visible .reveal-letter {
 }
 
 .back {
-  background-color: rgba(0, 0, 0, 0.5);
-  position: absolute;
-  left: 0;
-  top: 0;
-  right: 0;
-  bottom: 0;
   display: flex; gap: 24px;
   justify-content: center;
   align-items: flex-end;
-  padding-top: 70px;
-  padding-bottom: 70px;
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.5);
+  left: 0; top: 0; right: 0; bottom: 0;
+  padding-top: 70px; padding-bottom: 70px;
 }
 .back-btn {
   display: flex;
@@ -459,6 +455,57 @@ a[data-text-reveal]:focus-visible .reveal-letter {
   height: 110%;
   left: -16.833%;
   top: -5%;
+}
+
+.project-popup {
+  display: none;
+  width: 1440px;
+  height: 1000px;
+  box-sizing: border-box;
+  max-width: calc(100% - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 80px;
+  overflow: auto;
+  border: 1px solid #333;
+  background: #FFF;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2000;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.project-popup.active {
+  display: flex;
+}
+.pj-top-box {
+  display: flex;
+  align-items: center;
+}
+.pj-img-box {
+  display: none;
+  flex-grow: 1;
+  width: 100%;
+  background-color: #f1f1f1;
+}
+.popup-img:hover {
+  font-weight: 700;
+}
+.pj-img-box.active {
+  display: block;
+}
+.popup-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
 }
 
 .project-desktop {
