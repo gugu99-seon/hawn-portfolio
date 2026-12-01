@@ -12,6 +12,7 @@
   <script defer src="js/vendor/gsap-3.13.0.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger-3.13.0.min.js"></script>
   <script defer src="js/main.js"></script>
+  <script src="./js/script.js"></script>
 </head>
 <body id="top">
   <div class="loading-screen" role="status" aria-label="페이지 로딩 중" hidden>
@@ -112,6 +113,11 @@
         <div class="project-viewport" tabindex="0" role="region" aria-label="프로젝트 목업">
           <ul class="project-track">
             <li class="project-card">
+              <div class="back">
+                <button type="button" class="back-btn web-btn">WEPSITE</button>
+                <button type="button" class="back-btn pro-btn">PROCESS</button>
+                <button type="button" class="back-btn pdf-btn">PDF</button>
+              </div>
               <img class="project-cover" src="image/figma-imgComputerMockup11.png" alt="모니터에 표시된 포트폴리오 표지">
               <p class="project-status">PORTFOLIO / 진행 중</p>
               <div class="project-caption"><p>PORTFOLIO DESIGN</p><h3>프로필 디자인</h3></div>
@@ -131,7 +137,6 @@
         <p class="project-hint">← <span id="project-current">01</span> / 03 → <span>SCROLL TO EXPLORE</span></p>
       </section>
     </main>
-
     <footer class="footer" id="contact" data-reveal-group>
       <img class="footer-art" src="image/figma-imgFooterBackimg11.png" alt="">
       <h2 data-text-reveal>STAY CURIOUS.</h2>
@@ -139,6 +144,15 @@
       <p class="footer-contact" data-text-reveal>PARK SEON HAWN · PORTFOLIO <span>CONTACT · OOO / OOO</span></p>
       <small data-text-reveal>© 2026 PARK SEON HAWN. ALL RIGHTS RESERVED.</small>
     </footer>
+  </div>
+  <div class="project-popup active">
+    <div class="pj-top-box">
+      <button class="popup-img">이미지</button>
+      <button type="button" class="popup-close" aria-label="팝업 닫기">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="pj-img-box"></div>
   </div>
 </body>
 </html>
