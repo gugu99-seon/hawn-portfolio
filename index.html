@@ -12,7 +12,7 @@
   <script defer src="js/vendor/gsap-3.13.0.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger-3.13.0.min.js"></script>
   <script defer src="js/main.js"></script>
-  <script src="./js/script.js"></script>
+  <script defer src="./js/script.js"></script>
 </head>
 <body id="top">
   <div class="loading-screen" role="status" aria-label="페이지 로딩 중" hidden>
@@ -123,11 +123,21 @@
               <div class="project-caption"><p>PORTFOLIO DESIGN</p><h3>프로필 디자인</h3></div>
             </li>
             <li class="project-card">
+              <div class="back">
+                <button type="button" class="back-btn web-btn">WEPSITE</button>
+                <button type="button" class="back-btn pro-btn">PROCESS</button>
+                <button type="button" class="back-btn pdf-btn">PDF</button>
+              </div>
               <img class="project-desktop" src="image/figma-imgView11.png" alt="COMMONDEN 데스크톱 브랜딩 목업">
               <p class="project-status">BRANDING / 진행 중</p>
               <div class="project-caption"><p>BRANDING</p><h3>COMMONDEN</h3></div>
             </li>
             <li class="project-card">
+              <div class="back">
+                <button type="button" class="back-btn web-btn">WEPSITE</button>
+                <button type="button" class="back-btn pro-btn">PROCESS</button>
+                <button type="button" class="back-btn pdf-btn">PDF</button>
+              </div>
               <img class="project-mobile" src="image/figma-img41.png" alt="COMMONDEN UIUX 목업">
               <p class="project-status">UIUX / 진행 중</p>
               <div class="project-caption"><p>UIUX</p><h3>COMMONDEN</h3></div>
@@ -145,9 +155,9 @@
       <small data-text-reveal>© 2026 PARK SEON HAWN. ALL RIGHTS RESERVED.</small>
     </footer>
   </div>
-  <div class="project-popup active">
+  <div class="project-popup">
     <div class="pj-top-box">
-      <button class="popup-image"></button>
+      <button class="popup-img">이미지</button>
       <button type="button" class="popup-close" aria-label="닫기">
         <span class="material-symbols-outlined" aria-hidden="true">close</span>
       </button>

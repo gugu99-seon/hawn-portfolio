@@ -1,0 +1,4 @@
+[ 3106992ms] Unexpected identifier '연산자'
+[ 3106994ms] [LOG] Live reload enabled. @ http://127.0.0.1:5501/2%ED%94%84%EB%A1%9C%ED%95%84/index.html:184
+[ 3394594ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5501/2%ED%94%84%EB%A1%9C%ED%95%84/css/style.css:1
+[ 3394594ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://127.0.0.1:5501/2%ED%94%84%EB%A1%9C%ED%95%84/script_popup.css:1

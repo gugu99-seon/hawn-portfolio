@@ -1,32 +1,40 @@
-$(document).ready(function() {
-  $(".web-btn").click(function(){
-    $(".project-popup").addClass("active")
-  })
-});
+let num = 0;
 
-$(document).ready(function() {
-  $(".popup-close").click(function(){
-    $(".project-popup").removeClass("active")
-  })
-});
-
-$(".popup-img").click(function() {
-  if (num % 2 == 0) {
-    $().메서드();
-  }
-  else {
-    $().메서드();
-  }
-});
-
-
-$(document).ready(function () {
-  $(".web-btn").click(function () {
+$(".web-btn").click(function () {
     if (num % 2 === 0) {
-      $(".project-popup").addClass("active");
-
+        $(".project-popup").addClass("active");
     } else {
-      $(".project-popup").removeClass("active");
+        $(".project-popup").removeClass("active");
     }
-  });
+    num++;
 });
+$(".pro-btn").click(function () {
+    if (num % 2 === 0) {
+        $(".project-popup").addClass("active");
+    } else {
+        $(".project-popup").removeClass("active");
+    }
+    num++;
+});
+$(".pdf-btn").click(function () {
+    if (num % 2 === 0) {
+        $(".project-popup").addClass("active");
+    } else {
+        $(".project-popup").removeClass("active");
+    }
+    num++;
+});
+
+
+// let num = 0;
+
+// $("버튼 선택자").click(function () {
+
+//     if (num % 2 === 0) {
+//         $("대상 선택자").addClass("active");
+//     } else {
+//         $("대상 선택자").removeClass("active");
+//     }
+
+//     num++;
+// });
