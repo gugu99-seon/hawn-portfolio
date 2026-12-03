@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="900" viewBox="0 0 1440 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Cover artwork / over Hero" clip-path="url(#clip0_0_4)">
+<path id="Vector" d="M0 0H1440V470L0 255V0Z" fill="#ACC5D5"/>
+<path id="Vector_2" d="M0 255L1440 470L0 900V255Z" fill="#A3B29A"/>
+<path id="Vector_3" d="M0 900L1440 470V900H0Z" fill="#E4D49B"/>
+<path id="Vector_4" d="M0 255L1440 470L0 900" stroke-width="3" stroke="#F5F3ED"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="1440" height="900" fill="white"/>
+</clipPath>
+</defs>
+</svg>

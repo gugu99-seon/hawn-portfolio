@@ -11,7 +11,7 @@
     const projects = document.querySelector('.projects');
     const viewport = projects.querySelector('.project-viewport');
     const track = projects.querySelector('.project-track');
-    const cards = Array.from(track.children);
+    const cards = Array.from(track.querySelectorAll(':scope > .project-card'));
     const $current = $('#project-current');
 
     function nearestCard() {
@@ -199,7 +199,7 @@
           trigger: projects,
           start: 'top top',
           end: () => '+=' + distance(),
-          pin: true,
+          pin: viewport,
           scrub: .45,
           invalidateOnRefresh: true,
           onRefresh: updateCards

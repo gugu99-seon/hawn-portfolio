@@ -7,7 +7,9 @@
   <title>박선환 | Portfolio</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&amp;icon_names=close&amp;display=block">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700;800&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/preloader.css">
   <script defer src="js/vendor/jquery-3.7.1.min.js"></script>
   <script defer src="js/vendor/gsap-3.13.0.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger-3.13.0.min.js"></script>
@@ -15,54 +17,56 @@
   <script defer src="./js/script.js"></script>
 </head>
 <body id="top">
-  <div class="loading-screen" role="status" aria-label="페이지 로딩 중" hidden>
-    <div class="loading-art" aria-hidden="true">
-      <img class="loading-halo" src="image/loading-halo.svg" width="752" height="752" alt="">
-      <img class="loading-ring" src="image/loading-ring.svg" width="542" height="542" alt="">
-      <div class="loading-orbit">
-        <img class="loading-dot" src="image/loading-dot.svg" width="22" height="22" alt="">
+  <!-- Preloader: Typography → Loading → Flowing Variation → V-shaped reveal -->
+  <div class="loading-screen" role="status" aria-label="포트폴리오 준비 중" hidden>
+    <div class="preloader-surface">
+      <div class="preloader-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <!-- 1. 글자 전체 폭을 유지하고 clip-path로 타이핑을 표시합니다. -->
+      <div class="preloader-stage preloader-intro" aria-hidden="true">
+        <p class="preloader-subtitle">Beyond with Hawn</p>
+        <p class="preloader-title"><span>PORTFOLIO</span></p>
+        <p class="preloader-concept">Curiosity shapes possibilities.</p>
+        <div class="preloader-palette"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <!-- 2. 숫자와 바는 JavaScript의 동일한 진행률을 공유합니다. -->
+      <div class="preloader-stage preloader-loading" hidden>
+        <p class="preloader-loading-label" aria-hidden="true">LOADING</p>
+        <p class="preloader-percent" aria-hidden="true">0%</p>
+        <div class="preloader-progress" role="progressbar" aria-label="리소스 로딩" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="preloader-progress-fill"></span>
+        </div>
+        <div class="preloader-progress-labels" aria-hidden="true"><span>0</span><span>100</span></div>
+      </div>
+      <!-- 3. Figma 원본 16개 면: SVG 크기와 겹침 순서를 보존합니다. -->
+      <div class="preloader-stage preloader-variation" aria-hidden="true" hidden>
+        <div class="preloader-ornament">
+          <img class="preloader-panel" data-panel="16" src="image/preloader/preloader-panel-16.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="15" src="image/preloader/preloader-panel-15.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="14" src="image/preloader/preloader-panel-14.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="13" src="image/preloader/preloader-panel-13.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="12" src="image/preloader/preloader-panel-12.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="11" src="image/preloader/preloader-panel-11.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="10" src="image/preloader/preloader-panel-10.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="9" src="image/preloader/preloader-panel-09.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="8" src="image/preloader/preloader-panel-08.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="7" src="image/preloader/preloader-panel-07.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="6" src="image/preloader/preloader-panel-06.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="5" src="image/preloader/preloader-panel-05.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="4" src="image/preloader/preloader-panel-04.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="3" src="image/preloader/preloader-panel-03.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="2" src="image/preloader/preloader-panel-02.svg" width="1040" height="602" alt="">
+          <img class="preloader-panel" data-panel="1" src="image/preloader/preloader-panel-01.svg" width="1040" height="602" alt="">
+        </div>
+        <p class="preloader-variation-caption">Curiosity shapes possibilities.</p>
       </div>
     </div>
-    <p class="loading-label" aria-hidden="true"><strong><span>L</span><span>O</span><span>A</span><span>D</span><span>I</span><span>N</span><span>G</span></strong><span>.</span><span>.</span><span>.</span></p>
+    <!-- 4. 커버에 좌측 중앙부터 V형 틈을 벌려 기존 Hero를 드러냅니다. -->
+    <div class="preloader-cover" aria-hidden="true" hidden>
+      <img src="image/preloader/preloader-cover.svg" width="1440" height="900" alt="">
+    </div>
   </div>
-  <script>
-    (() => {
-      const screen = document.querySelector('.loading-screen');
-      const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-      const letters = screen.querySelectorAll('.loading-label span');
-      screen.hidden = false;
+  <script src="js/preloader.js"></script>
 
-      if (motion.matches && screen.animate) {
-        letters.forEach((letter, index) => {
-          const frames = [];
-          [0, 1500, 3000, 4500].forEach((start, wave) => {
-            const delay = start + index * (wave === 0 ? 133.66333 : 120.296997);
-            const duration = wave === 0 ? 297.03 : 267.327;
-            frames.push(
-              { offset: delay / 6000, transform: 'translateY(0)', easing: 'ease-in-out' },
-              { offset: (delay + duration / 2) / 6000, transform: 'translateY(22px)', easing: 'ease-in-out' },
-              { offset: (delay + duration) / 6000, transform: 'translateY(0)' }
-            );
-          });
-          frames.push({ offset: 1, transform: 'translateY(0)' });
-          letter.animate(frames, { duration: 6000, iterations: Infinity });
-        });
-      }
-
-      window.portfolioReady = new Promise(resolve => {
-        window.addEventListener('load', async () => {
-          await new Promise(resolveDelay => window.setTimeout(resolveDelay, 3000));
-          if (motion.matches && screen.animate) {
-            await screen.animate([{ opacity: 1 }, { opacity: 0 }], {
-              duration: 240, easing: 'ease-out', fill: 'forwards'
-            }).finished;
-          }
-          screen.hidden = true;
-          resolve();
-        }, { once: true });
-      });
-    })();
-  </script>
   <div class="page">
     <header class="header">
       <a class="wordmark" href="#top">HAWN</a>
@@ -75,7 +79,7 @@
     <main>
       <section class="hero" aria-labelledby="portfolio-title" data-reveal-group>
         <div class="hero-art">
-          <img src="image/figma-img01CoverLatestBackgroundImage.png" alt="" fetchpriority="high">
+          <img src="https://cdn.jsdelivr.net/gh/gugu99-seon/hawn@main/2%ED%94%84%EB%A1%9C%ED%95%84/image/backimg6.png" alt="" fetchpriority="high">
         </div>
         <div class="hero-copy">
           <p class="hero-year" data-text-reveal>2026–2027</p>

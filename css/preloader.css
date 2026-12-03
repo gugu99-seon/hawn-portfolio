@@ -1,0 +1,70 @@
+/* Preloader 전용 토큰: 기존 배너/섹션의 서체와 컬러에 영향을 주지 않습니다. */
+.loading-screen {
+  --loader-yellow: #e4d49b;
+  --loader-green: #a3b29a;
+  --loader-blue: #acc5d5;
+  --loader-lavender: #c5c0d5;
+  --loader-paper: #f5f3ed;
+  --loader-ink: #353a38;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: var(--loader-ink);
+  font-family: 'Manrope', sans-serif;
+  isolation: isolate;
+}
+.loading-screen[hidden], .loading-screen [hidden] { display: none; }
+html.is-preloading, html.is-preloading body { overflow: hidden; }
+.preloader-surface, .preloader-cover { position: absolute; inset: 0; }
+.preloader-surface { background: var(--loader-paper); }
+.preloader-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1440px, 100%);
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+/* 1. 1440 × 900 기준의 중심 구성. 완성된 단어 폭은 타이핑 내내 고정됩니다. */
+.preloader-intro { padding: 0 24px; margin-top: -8px; opacity: 0; }
+.preloader-subtitle { font-size: clamp(14px, 1.667vw, 24px); font-weight: 500; letter-spacing: -.02em; }
+.preloader-title { margin: 16px 0 26px; font-size: clamp(40px, 12.778vw, 184px); font-weight: 800; line-height: 1; letter-spacing: -.06em; }
+.preloader-title span { display: inline-block; clip-path: inset(0 100% 0 0); }
+.preloader-concept { font-size: clamp(14px, 1.806vw, 26px); letter-spacing: -.015em; }
+.preloader-palette { display: flex; justify-content: center; gap: 4px; margin-top: 32px; }
+.preloader-palette i { width: 15px; height: 4px; background: var(--loader-blue); }
+.preloader-palette i:nth-child(2) { background: var(--loader-lavender); }
+.preloader-palette i:nth-child(3) { background: var(--loader-green); }
+.preloader-palette i:nth-child(4) { background: var(--loader-yellow); }
+/* 2. 고정 폭 숫자 영역 및 440 × 8px 진행 바. */
+.preloader-loading { margin-top: -19px; }
+.preloader-loading-label { font-size: clamp(12px, 1.25vw, 18px); font-weight: 700; letter-spacing: .18em; }
+.preloader-percent { margin: 10px 0 38px; font-size: clamp(88px, 12.5vw, 180px); font-weight: 300; line-height: 1.06; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.preloader-progress { width: min(440px, calc(100vw - 64px)); height: 8px; margin: 0 auto; background: #d7d9d1; overflow: hidden; }
+.preloader-progress-fill { display: block; height: 100%; background: var(--loader-green); transform: scaleX(0); transform-origin: left center; }
+.preloader-progress-labels { width: min(440px, calc(100vw - 64px)); display: flex; justify-content: space-between; margin: 17px auto 0; font-size: 14px; font-weight: 500; }
+/* 3. SVG 자체는 1040 × 602로 유지하고 부모만 비례 축소합니다. */
+.preloader-variation { width: 1440px; height: 900px; transform: translate(-50%, -50%) scale(var(--ornament-scale, 1)); }
+.preloader-ornament { position: absolute; top: 157px; left: 248px; width: 1040px; height: 602px; }
+.preloader-panel { position: absolute; top: 66.22px; left: 0; max-width: none; transform-origin: 520px 301px; opacity: 0; will-change: transform, opacity; }
+.preloader-variation-caption { position: absolute; top: 738px; left: 160px; width: 1120px; font-size: 24px; letter-spacing: -.015em; }
+/* 4. 커버 원본은 고정 크기, 부모 축척으로 뷰포트에 맞춰 수렴점을 유지합니다. */
+.preloader-cover { will-change: clip-path; }
+.preloader-cover img { position: absolute; top: 0; left: 0; max-width: none; transform-origin: top left; transform: scale(var(--cover-scale-x, 1), var(--cover-scale-y, 1)); }
+.preloader-guides { position: absolute; inset: clamp(24px, 4.444vw, 64px); pointer-events: none; }
+.preloader-guides i { position: absolute; width: 24px; height: 24px; border: solid #d7d9d1; opacity: .6; }
+.preloader-guides i:nth-child(1) { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.preloader-guides i:nth-child(2) { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.preloader-guides i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.preloader-guides i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+@media (max-width: 600px) {
+  .preloader-title { margin-top: 22px; margin-bottom: 24px; }
+  .preloader-progress-labels { font-size: 12px; }
+  .preloader-palette { margin-top: 24px; }
+  .preloader-variation-caption { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader-title span { clip-path: none; }
+  .preloader-panel, .preloader-cover { will-change: auto; }
+}

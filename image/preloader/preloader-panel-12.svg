@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1040" height="602" viewBox="0 0 1040 602" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Quadrilateral / folded acrylic">
+<path id="Vector" d="M505.479 301.457L465.799 28.4289L556.981 25.5642L534.521 300.543L505.479 301.457Z" fill="url(#paint0_linear_0_154)" stroke-width="0.934138" stroke="#353A38" stroke-opacity="0.27"/>
+<path id="Vector_2" d="M520 301L514.499 26.9032L556.981 25.5642L534.521 300.543L520 301Z" fill="#E4D49B" fill-opacity="0.28"/>
+<path id="Vector_3" d="M520 301L514.499 26.9032" stroke-width="1.14172" stroke="white" stroke-opacity="0.85"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_154" x1="465.799" y1="25.5642" x2="630.206" y2="79.9004" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.83"/>
+<stop offset="0.5" stop-color="#E4D49B" stop-opacity="0.83"/>
+<stop offset="1" stop-color="#E4D49B"/>
+</linearGradient>
+</defs>
+</svg>
